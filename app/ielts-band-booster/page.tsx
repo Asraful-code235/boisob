@@ -2,7 +2,8 @@ import Image from "next/image";
 import { Navigation } from "../components";
 import { bandBoosterPath, collectionImage, collectionShareImage, pageMetadata, siteName, siteUrl } from "../site";
 import { Countdown } from "./countdown";
-import { advertisedRegularPrice, books, checkoutUrl, offerDeadline, price, taka } from "./offer";
+import { books, offerDeadline, price, taka } from "./offer";
+import { OrderForm } from "./order-form";
 import "@fontsource/noto-sans-bengali/bengali-400.css";
 import "@fontsource/noto-sans-bengali/bengali-700.css";
 
@@ -30,9 +31,9 @@ const benefits = [
 ];
 
 const steps = [
-  ["ফর্ম পূরণ করুন", "চেকআউটে নাম, ফোন নম্বর এবং সম্পূর্ণ ডেলিভারি ঠিকানা দিন।"],
-  ["ডেলিভারি নিন", "অর্ডার কনফার্ম হওয়ার পর প্রকাশিত ডেলিভারি সময় ৪৮–৭২ ঘণ্টা।"],
-  ["পেমেন্ট করুন", "চেকআউটে পেমেন্টের নির্দেশনা দেখুন। বিকাশে পেমেন্টে ৳১০০ ক্যাশব্যাকের অফার দেওয়া আছে।"],
+  ["ফর্ম পূরণ করুন", "এই পেজে নাম, ফোন নম্বর এবং সম্পূর্ণ ডেলিভারি ঠিকানা দিন।"],
+  ["ফোনে নিশ্চিত করুন", "Boisob ফোন করে অর্ডার, ডেলিভারি ও পেমেন্টের তথ্য নিশ্চিত করবে।"],
+  ["ডেলিভারি নিন", "অর্ডার নিশ্চিত হওয়ার পর প্রকাশিত ডেলিভারি সময় ৪৮–৭২ ঘণ্টা।"],
 ];
 
 const questions = [
@@ -54,7 +55,7 @@ const product = {
     price,
     priceCurrency: "BDT",
     priceValidUntil: offerDeadline.slice(0, 10),
-    url: checkoutUrl,
+    url: new URL(`${bandBoosterPath}#order`, siteUrl).href,
   },
 };
 
@@ -70,35 +71,13 @@ export default function BandBoosterPage() {
               <p className="eyebrow">লঞ্চ অফার · সীমিত সময়ের জন্য</p>
               <h1 id="offer-title"><span lang="en">IELTS Band<br /> Booster 7.5+</span> প্যাকেজ</h1>
               <p>১৮টি ট্রেইনার-রেকমেন্ডেড বই, ২৬টি রেকর্ডেড ক্লাস ও চার মডিউলের অনুশীলন। অফিসিয়াল IELTS রেজিস্ট্রেশনে থাকছে ৳১,৫০০ ক্যাশব্যাক।</p>
-              <p className="offer-price"><strong>{taka(price)}</strong> <del>{taka(advertisedRegularPrice)}</del> <span>৮৮% ছাড়</span></p>
+              <p className="offer-price"><strong>{taka(price)}</strong></p>
               <div className="actions">
                 <a className="button" href="#order">এখনই অর্ডার করুন</a>
                 <a className="button button--outline" href="#included">প্যাকেজে কী আছে</a>
               </div>
             </div>
             <Image {...collectionImage} className="offer-photo" alt="Boisob-এর Cambridge IELTS বই ও প্রস্তুতির গাইড" preload />
-          </div>
-        </section>
-        <div className="offer-facts">
-          <dl className="shell offer-grid">
-            <div><dt>প্রস্তুতির বই</dt><dd>১৮টি</dd></div>
-            <div><dt>রেকর্ডেড ক্লাস</dt><dd>২৬টি</dd></div>
-            <div><dt>রেজিস্ট্রেশন ক্যাশব্যাক</dt><dd>৳১,৫০০</dd></div>
-            <div><dt>কাউন্সেলিং</dt><dd>১-টু-১</dd></div>
-          </dl>
-        </div>
-        <section className="shell section-space" aria-labelledby="audience-title">
-          <h2 id="audience-title">কাদের জন্য এই প্যাকেজ</h2>
-          <div className="offer-grid offer-cards">
-            {audiences.map(([heading, copy]) => <div key={heading}><h3 lang="en">{heading}</h3><p>{copy}</p></div>)}
-          </div>
-        </section>
-        <section className="order-section" aria-labelledby="benefits-title">
-          <div className="shell section-space">
-            <h2 id="benefits-title">কেন এই প্যাকেজ আলাদা</h2>
-            <div className="offer-grid offer-benefits offer-cards">
-              {benefits.map(([heading, copy]) => <div key={heading}><h3>{heading}</h3><p>{copy}</p></div>)}
-            </div>
           </div>
         </section>
         <section id="included" className="shell section-space" aria-labelledby="included-title">
@@ -120,12 +99,20 @@ export default function BandBoosterPage() {
             </div>
           </div>
         </section>
-        <section className="order-section" aria-labelledby="steps-title">
-          <div className="shell section-space">
-            <h2 id="steps-title">কীভাবে অর্ডার করবেন</h2>
-            <ol className="offer-grid offer-benefits offer-cards offer-steps">
-              {steps.map(([heading, copy]) => <li key={heading}><h3>{heading}</h3><p>{copy}</p></li>)}
-            </ol>
+        <section className="order-section" aria-labelledby="benefits-title">
+          <div className="shell section-space offer-split">
+            <div>
+              <h2 id="benefits-title">কেন এই প্যাকেজ আলাদা</h2>
+              <dl className="offer-notes">
+                {benefits.map(([heading, copy]) => <div key={heading}><dt>{heading}</dt><dd>{copy}</dd></div>)}
+              </dl>
+            </div>
+            <div>
+              <h2>কাদের জন্য এই প্যাকেজ</h2>
+              <dl className="offer-notes">
+                {audiences.map(([heading, copy]) => <div key={heading}><dt lang="en">{heading}</dt><dd>{copy}</dd></div>)}
+              </dl>
+            </div>
           </div>
         </section>
         <section className="shell section-space offer-split" aria-labelledby="offer-window-title">
@@ -141,20 +128,12 @@ export default function BandBoosterPage() {
           </div>
         </section>
         <section id="order" className="order-section" aria-labelledby="checkout-title">
-          <div className="shell section-space order-grid">
-            <div>
-              <h2 id="checkout-title">অর্ডার করুন</h2>
-              <p>Boisob-এর চেকআউটে পরিমাণ বেছে নিন, কুপন থাকলে ব্যবহার করুন, তারপর নাম, ফোন ও ঠিকানা দিয়ে অর্ডার কনফার্ম করুন। চূড়ান্ত মোট ও পেমেন্টের নির্দেশনা সেখানেই দেখাবে।</p>
-            </div>
-            <div className="offer-checkout">
-              <h3>IELTS Band Booster প্যাকেজ</h3>
-              <dl className="contact-details">
-                <div><dt>প্রতি প্যাকেজ</dt><dd>{taka(price)}</dd></div>
-                <div><dt>ডেলিভারি</dt><dd>ফ্রি</dd></div>
-              </dl>
-              <a className="button" href={checkoutUrl}>চেকআউটে যান</a>
-              <p className="checkout-domain"><span lang="en">boisob.com.bd</span>-এ অর্ডার সম্পন্ন হবে।</p>
-            </div>
+          <div className="shell section-space">
+            <h2 id="checkout-title">অর্ডার করুন</h2>
+            <ol className="offer-steps">
+              {steps.map(([heading, copy]) => <li key={heading}><strong>{heading}</strong> {copy}</li>)}
+            </ol>
+            <OrderForm />
           </div>
         </section>
       </main>

@@ -32,7 +32,7 @@ export function Countdown() {
   return (
     <div className="offer-countdown">
       <p>প্রকাশিত অফারের শেষ সময় <time dateTime={offerDeadline}>২ জানুয়ারি ২০২৭, দুপুর ২:২৬ (বাংলাদেশ সময়)</time></p>
-      {seconds === 0 && <p>প্রকাশিত অফারের সময় শেষ হয়েছে। বর্তমান মূল্য চেকআউটে দেখুন।</p>}
+      {seconds === 0 && <p>প্রকাশিত অফারের সময় শেষ হয়েছে। বর্তমান মূল্য Boisob-এর সঙ্গে নিশ্চিত করুন।</p>}
       {seconds !== null && seconds > 0 && (
         <dl className="offer-clock" aria-label="অফার শেষ হতে বাকি">
           {units.map((unit) => (

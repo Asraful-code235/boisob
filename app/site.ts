@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const siteName = "Boisob";
-export const hostedCheckoutOrigin = "https://boisob.com.bd";
+const legacyStoreOrigin = "https://boisob.com.bd";
 const netlifyPrimaryUrl = process.env.NETLIFY === "true" ? process.env.URL : undefined;
-const netlifySiteUrl = netlifyPrimaryUrl && new URL(netlifyPrimaryUrl).origin === hostedCheckoutOrigin
+const netlifySiteUrl = netlifyPrimaryUrl && new URL(netlifyPrimaryUrl).origin === legacyStoreOrigin
   ? `https://${process.env.SITE_NAME ?? "boisob"}.netlify.app`
   : netlifyPrimaryUrl;
 export const siteUrl = new URL(
