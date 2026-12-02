@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BuyLink, ContactSection, Navigation, ShelfBook } from "../components";
-import { bandBoosterPath, booksPath, collectionImage, collectionShareImage, pageMetadata, siteName, siteUrl } from "../site";
+import { booksPath, collectionImage, collectionShareImage, pageMetadata, siteName, siteUrl } from "../site";
 
 import { studyBooks } from "../study-books";
 
@@ -45,7 +45,7 @@ export default function BooksPage() {
               <h1 id="books-title">The IELTS<br className="desktop-break" /> collection</h1>
               <p>Find Cambridge IELTS Academic practice tests and guides for the skills you want to improve.</p>
               <div className="actions">
-                <Link className="button" href={bandBoosterPath}>Shop IELTS Band Booster</Link>
+                <Link className="button" href="/#included">Shop IELTS Band Booster</Link>
                 <a className="button button--outline" href="#study-materials">Browse the shelf</a>
               </div>
             </div>

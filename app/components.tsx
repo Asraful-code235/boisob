@@ -20,7 +20,7 @@ export function Navigation({ current }: { current: (typeof navigation)[number]["
           <Link href={href} key={href} aria-current={current === href ? "page" : undefined}>{label}</Link>
         ))}
       </nav>
-      <Link className="button button--header" href={current === bandBoosterPath ? `${bandBoosterPath}#order` : bandBoosterPath}>Buy now</Link>
+      <Link className="button button--header" href={current === "/" ? "#order" : "/#order"}>Buy now</Link>
     </header>
   );
 }
@@ -109,7 +109,7 @@ export function ContactDetails() {
 }
 
 export function CompanyPage({ path, title, description, children }: {
-  path: "/about/" | "/employee/" | "/contact/";
+  path: "/about/" | "/employee/" | "/contact/" | typeof bandBoosterPath;
   title: string;
   description: string;
   children: React.ReactNode;

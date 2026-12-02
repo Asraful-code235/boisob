@@ -1,18 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookCover, BuyLink, ContactSection, Navigation, ShelfBook } from "./components";
+import { BuyLink, ContactSection, Navigation, ShelfBook } from "./components";
 import {
-  bandBoosterPath, booksPath, brandLogo, email, facebookPage, offices, orderUrl, pageMetadata, phone, siteName, siteUrl,
+  booksPath, brandLogo, collectionShareImage, email, facebookPage, offices, orderUrl, pageMetadata, phone, siteName, siteUrl,
 } from "./site";
 
-import { cambridgeCovers, studyBooks } from "./study-books";
+import { BandBoosterSections, offerDescription } from "./ielts-band-booster/sections";
+import { studyBooks } from "./study-books";
 
-const description = "Boisob is an online bookshop in Bangladesh. Explore Cambridge IELTS Academic practice books and study guides, and order through Facebook.";
+const description = "Boisob is an online bookshop in Bangladesh. Explore Cambridge IELTS Academic practice books and order the IELTS Band Booster package online.";
 
 export const metadata = pageMetadata({
-  title: "IELTS Books & Online Bookshop in Bangladesh",
-  description,
+  title: "IELTS Band Booster 7.5+ & IELTS Books in Bangladesh",
+  description: offerDescription,
   path: "/",
+  image: collectionShareImage,
+  locale: "bn_BD",
 });
 
 const shopSchema = {
@@ -53,31 +56,7 @@ export default function HomePage() {
       <div className="paper-header"><Navigation current="/" /></div>
       <main id="main">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(shopSchema).replace(/</g, "\\u003c") }} />
-        <section className="paper-hero" aria-labelledby="home-title">
-          <div className="shell home-hero">
-            <div className="hero-copy">
-              <p className="eyebrow">An independent online bookshop</p>
-              <h1 id="home-title">IELTS books for<br className="desktop-break" /> the work ahead.</h1>
-              <p>Cambridge practice tests, writing guides, and speaking resources. From Boisob, with delivery across Bangladesh.</p>
-              <div className="actions">
-                <Link className="button" href={booksPath}>Explore IELTS books</Link>
-                <Link className="button button--outline" href={bandBoosterPath}>IELTS Band Booster</Link>
-              </div>
-            </div>
-            <Link className="featured" href={`${booksPath}#practice-tests`}>
-              <div className="book-stack" aria-hidden="true">
-                <BookCover className="stack-left" crop={cambridgeCovers[18]} alt="" />
-                <BookCover className="stack-right" crop={cambridgeCovers[20]} alt="" />
-                <BookCover className="stack-front" crop={cambridgeCovers[19]} alt="" preload />
-              </div>
-              <div className="featured-copy">
-                <span className="eyebrow">Featured collection</span>
-                <span className="featured-title">Cambridge IELTS Academic</span>
-                <span className="edition">Volumes 11–20</span>
-              </div>
-            </Link>
-          </div>
-        </section>
+        <BandBoosterSections />
 
         <section className="shell section-space" aria-labelledby="shelf-title">
           <div className="section-intro">
@@ -97,9 +76,8 @@ export default function HomePage() {
           <div className="shell section-space order-grid">
             <div>
               <h2 id="order-title">Order from Boisob</h2>
-              <p>Order the IELTS Band Booster package online. For other books, message us on Facebook to confirm availability, pricing, and delivery.</p>
+              <p>For other books, message us on Facebook to confirm availability, pricing, and delivery.</p>
               <div className="actions">
-                <Link className="button" href={bandBoosterPath}>See the Band Booster package</Link>
                 <BuyLink className="button button--outline" label="Order on Facebook" />
               </div>
             </div>

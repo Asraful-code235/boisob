@@ -421,3 +421,13 @@ h2 + .offer-split { margin-top: 1.5rem; }
 .order-form .order-quantity { grid-template-columns: 1fr 6rem; align-items: center; margin-block: 1rem; }
 .order-form .button { margin-top: 1.25rem; cursor: pointer; font-family: inherit; }
 .order-note { margin-top: .65rem; font-size: .875rem; }
+
+.booster-page .home-hero h1 [lang="en"],
+.booster-page .featured-title[lang="en"] {
+  font-family: var(--display);
+  font-weight: 470;
+}
+
+.booster-page .home-hero h1 { line-height: 1.14; }
+.offer-figure { margin-top: 1.5rem; }
+.offer-figure figcaption { margin-top: .55rem; font-size: .875rem; }

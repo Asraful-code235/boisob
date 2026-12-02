@@ -19,7 +19,7 @@ export default function OrderReceivedPage() {
           <h1>অর্ডারের অনুরোধ পাঠানো হয়েছে</h1>
           <p>ধন্যবাদ। Boisob আপনার দেওয়া নম্বরে যোগাযোগ করে অর্ডার ও ডেলিভারি নিশ্চিত করবে।</p>
           <div className="actions">
-            <Link className="button" href={bandBoosterPath}>প্যাকেজে ফিরে যান</Link>
+            <Link className="button" href="/#included">প্যাকেজে ফিরে যান</Link>
             <Link className="button button--outline" href={contactPath}>যোগাযোগ করুন</Link>
           </div>
         </div>

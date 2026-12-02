@@ -4,3 +4,9 @@
 
 [build.environment]
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+[[redirects]]
+  from = "/ielts-band-booster/"
+  to = "/"
+  status = 301
+  force = true
