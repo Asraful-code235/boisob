@@ -1,25 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import { booksPath, collectionImage, facebookPage, orderUrl, phone } from "./site";
+import { brandLogo, collectionImage, email, facebookPage, navigation, orderUrl, phone } from "./site";
 import type { BookCrop, studyBooks } from "./study-books";
 
 export function Wordmark() {
   return (
     <Link href="/" className="wordmark" aria-label="Boisob home">
-      <Image src="/icon.png" alt="" width={35} height={35} />
-      <span>Boisob<span className="wordmark-dot">.</span></span>
+      <Image {...brandLogo} alt="" />
     </Link>
   );
 }
 
-export function Navigation({ current }: { current: "home" | "books" }) {
+export function Navigation({ current }: { current: (typeof navigation)[number]["href"] | "/books/" }) {
   return (
     <header className="site-header shell">
       <Wordmark />
       <nav aria-label="Main navigation">
-        <Link href="/" aria-current={current === "home" ? "page" : undefined}>Home</Link>
-        <Link href={booksPath} aria-current={current === "books" ? "page" : undefined}>IELTS Books</Link>
-        <a href="#contact">Contact</a>
+        {navigation.map(({ label, href }) => (
+          <Link href={href} key={href} aria-current={current === href ? "page" : undefined}>{label}</Link>
+        ))}
       </nav>
       <BuyLink className="button button--header" />
     </header>
@@ -84,17 +83,49 @@ export function ContactSection() {
           <h2 id="contact-title">Contact Boisob</h2>
           <p>Boisob.com is an online bookshop delivering across Bangladesh. Get in touch for book availability or delivery questions.</p>
         </div>
-        <dl className="contact-details">
-          <div>
-            <dt>Phone</dt>
-            <dd><a href={phone.href}>{phone.label}</a></dd>
-          </div>
-          <div>
-            <dt>Facebook</dt>
-            <dd><a href={facebookPage}>Boisob.com on Facebook</a></dd>
-          </div>
-        </dl>
+        <ContactDetails />
       </div>
     </section>
+  );
+}
+
+export function ContactDetails() {
+  return (
+    <dl className="contact-details">
+      <div>
+        <dt>Phone</dt>
+        <dd><a href={phone.href}>{phone.label}</a></dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd><a href={`mailto:${email}`}>{email}</a></dd>
+      </div>
+      <div>
+        <dt>Facebook</dt>
+        <dd><a href={facebookPage}>Boisob.com on Facebook</a></dd>
+      </div>
+    </dl>
+  );
+}
+
+export function CompanyPage({ path, title, description, children }: {
+  path: "/about/" | "/employee/" | "/contact/";
+  title: string;
+  description: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <div className="paper-header"><Navigation current={path} /></div>
+      <main id="main">
+        <section className="paper-hero" aria-labelledby="company-heading">
+          <div className="shell section-space company-intro">
+            <h1 id="company-heading">{title}</h1>
+            <p>{description}</p>
+          </div>
+        </section>
+        {children}
+      </main>
+    </>
   );
 }

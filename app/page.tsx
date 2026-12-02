@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BookCover, BuyLink, ContactSection, Navigation, ShelfBook } from "./components";
 import {
-  booksPath, facebookPage, orderUrl, pageMetadata, phone, siteName, siteUrl,
+  booksPath, brandLogo, email, facebookPage, offices, orderUrl, pageMetadata, phone, siteName, siteUrl,
 } from "./site";
 
 import { cambridgeCovers, studyBooks } from "./study-books";
@@ -33,9 +33,15 @@ const shopSchema = {
       alternateName: "Boisob.com",
       url: siteUrl.href,
       description,
-      logo: new URL("/apple-icon.png", siteUrl).href,
+      logo: new URL(brandLogo.src, siteUrl).href,
       sameAs: [facebookPage],
       telephone: phone.href.replace("tel:", ""),
+      email,
+      location: offices.map(({ name, streetAddress, addressLocality }) => ({
+        "@type": "Place",
+        name,
+        address: { "@type": "PostalAddress", streetAddress, addressLocality, addressCountry: "BD" },
+      })),
       areaServed: { "@type": "Country", name: "Bangladesh" },
     },
   ],
@@ -44,7 +50,7 @@ const shopSchema = {
 export default function HomePage() {
   return (
     <>
-      <div className="paper-header"><Navigation current="home" /></div>
+      <div className="paper-header"><Navigation current="/" /></div>
       <main id="main">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(shopSchema).replace(/</g, "\\u003c") }} />
         <section className="paper-hero" aria-labelledby="home-title">

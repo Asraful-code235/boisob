@@ -33,7 +33,7 @@ const questions = [
 export default function BooksPage() {
   return (
     <>
-      <div className="paper-header"><Navigation current="books" /></div>
+      <div className="paper-header"><Navigation current={booksPath} /></div>
       <main id="main">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
         <section className="paper-hero" aria-labelledby="books-title">
