@@ -1,4 +1,6 @@
-export const checkoutUrl = "https://boisob.com.bd/#1231";
+import { hostedCheckoutOrigin } from "../site";
+
+export const checkoutUrl = `${hostedCheckoutOrigin}/#1231`;
 export const offerDeadline = "2027-01-02T14:26:00+06:00";
 export const price = 1199;
 export const advertisedRegularPrice = 10000;

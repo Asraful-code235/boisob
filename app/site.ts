@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 
 export const siteName = "Boisob";
-const netlifySiteUrl = process.env.NETLIFY === "true" ? process.env.URL : undefined;
+export const hostedCheckoutOrigin = "https://boisob.com.bd";
+const netlifyPrimaryUrl = process.env.NETLIFY === "true" ? process.env.URL : undefined;
+const netlifySiteUrl = netlifyPrimaryUrl && new URL(netlifyPrimaryUrl).origin === hostedCheckoutOrigin
+  ? `https://${process.env.SITE_NAME ?? "boisob"}.netlify.app`
+  : netlifyPrimaryUrl;
 export const siteUrl = new URL(
   new URL(process.env.SITE_URL ?? netlifySiteUrl ?? "https://boisob.com").origin,
 );
