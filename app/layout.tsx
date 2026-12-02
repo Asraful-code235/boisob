@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource-variable/newsreader";
-import "@fontsource-variable/newsreader/wght-italic.css";
 import { Wordmark } from "./components";
 import { booksPath, facebookPage, phone, siteName, siteUrl } from "./site";
 import "./globals.css";

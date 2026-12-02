@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BuyLink, Navigation } from "./components";
+import { BuyLink, Navigation, ShelfBook } from "./components";
 import {
-  booksPath, collectionImage, facebookPage, orderUrl, pageMetadata, phone, siteName, siteUrl,
+  booksPath, facebookPage, orderUrl, pageMetadata, phone, siteName, siteUrl,
 } from "./site";
+
+import { studyBooks } from "./study-books";
 
 const description = "Boisob is an online bookshop in Bangladesh. Explore Cambridge IELTS Academic practice books and study guides, and order through Facebook.";
 
@@ -41,56 +43,65 @@ const shopSchema = {
 export default function HomePage() {
   return (
     <>
-      <Navigation current="home" />
+      <div className="paper-header"><Navigation current="home" /></div>
       <main id="main">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(shopSchema).replace(/</g, "\\u003c") }} />
-        <section className="shell hero" aria-labelledby="home-title">
-          <div className="hero-copy">
-            <p className="eyebrow">An online bookshop in Bangladesh</p>
-            <h1 id="home-title">The right books for your <em>next chapter.</em></h1>
-            <p>From Cambridge IELTS practice tests to guides for writing and speaking, find books that help you make a study plan and stick to it.</p>
-            <div className="actions">
-              <Link className="button" href={booksPath}>Explore IELTS books</Link>
-              <BuyLink className="text-link" />
+        <section className="paper-hero" aria-labelledby="home-title">
+          <div className="shell home-hero">
+            <div className="hero-copy">
+              <p className="eyebrow">An independent online bookshop</p>
+              <h1 id="home-title">IELTS books for<br className="desktop-break" /> the work ahead.</h1>
+              <p>Cambridge practice tests, writing guides, and speaking resources. From Boisob, with delivery across Bangladesh.</p>
+              <div className="actions">
+                <Link className="button" href={booksPath}>Explore IELTS books</Link>
+                <BuyLink className="button button--outline" />
+              </div>
             </div>
+            <Link className="featured" href={`${booksPath}#practice-tests`}>
+              <div className="book-stack" aria-hidden="true">
+                <Image className="stack-left" src="/images/cambridge-18.webp" width={166} height={228} alt="" />
+                <Image className="stack-right" src="/images/cambridge-20.webp" width={166} height={228} alt="" />
+                <Image className="stack-front" src="/images/cambridge-19.webp" width={166} height={228} alt="" preload />
+              </div>
+              <div className="featured-copy">
+                <span className="eyebrow">Featured collection</span>
+                <span className="featured-title">Cambridge IELTS Academic</span>
+                <span className="edition">Volumes 11–20</span>
+              </div>
+            </Link>
           </div>
-          <figure className="hero-photo">
-            <div className="photo-frame">
-              <Image {...collectionImage} sizes="(max-width: 760px) 100vw, 620px" preload />
-            </div>
-            <figcaption><span>From the Boisob bookshop</span><span>IELTS Academic</span></figcaption>
-          </figure>
         </section>
 
-        <section className="collection-band" aria-labelledby="collection-title">
-          <div className="shell band-grid">
+        <section className="shell section-space" aria-labelledby="shelf-title">
+          <div className="section-intro">
+            <h2 id="shelf-title">On the IELTS shelf</h2>
+            <p>Choose the books that fit what you’re working on.</p>
+          </div>
+          <div className="shelf">
+            {studyBooks.map((book) => (
+              <Link className="shelf-item" key={book.id} href={`${booksPath}#${book.id}`}>
+                <ShelfBook book={book} />
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="order-section" aria-labelledby="order-title">
+          <div className="shell section-space order-grid">
             <div>
-              <p className="eyebrow">The IELTS collection</p>
-              <h2 id="collection-title">Build a better<br /> <em>study routine.</em></h2>
+              <h2 id="order-title">Order from Boisob</h2>
+              <p>Send us a Facebook message with the books you’re looking for and your delivery area. We’ll confirm availability, pricing, and delivery.</p>
+              <BuyLink />
             </div>
-            <div className="band-topics">
-              <div><span>Practice tests</span><p>Cambridge IELTS Academic books 11–20.</p></div>
-              <div><span>Writing guides</span><p>Work on Task 1 charts and Task 2 essays.</p></div>
-              <div><span>Speaking resources</span><p>Use cue cards and guides to practise answering aloud.</p></div>
-              <Link className="text-link" href={booksPath}>See the collection</Link>
-            </div>
+            <a className="brand-banner" href={orderUrl} aria-label="Shop with Boisob on Facebook">
+              <Image
+                src="/images/boisob-banner.webp"
+                alt="Boisob bookstore banner with the brand logo and shelves of books"
+                width={2048}
+                height={900}
+              />
+            </a>
           </div>
-        </section>
-
-        <section className="shell banner-section" aria-labelledby="order-title">
-          <div className="banner-intro">
-            <h2 id="order-title">Order from <em>Boisob.</em></h2>
-            <p>Message us on Facebook to confirm availability, price, and delivery anywhere in Bangladesh.</p>
-          </div>
-          <a className="brand-banner" href={orderUrl} aria-label="Shop with Boisob on Facebook">
-            <Image
-              src="/images/boisob-banner.webp"
-              alt="Boisob bookshop banner showing the brand logo, bookshelves, and home delivery information"
-              width={2048}
-              height={900}
-              sizes="(max-width: 760px) 100vw, 1216px"
-            />
-          </a>
         </section>
       </main>
     </>
