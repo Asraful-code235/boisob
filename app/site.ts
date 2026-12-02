@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
 export const siteName = "Boisob";
-export const siteUrl = new URL(new URL(process.env.SITE_URL ?? "https://boisob.com").origin);
+const netlifySiteUrl = process.env.NETLIFY === "true" ? process.env.URL : undefined;
+export const siteUrl = new URL(
+  new URL(process.env.SITE_URL ?? netlifySiteUrl ?? "https://boisob.com").origin,
+);
 export const booksPath = "/books/";
 export const orderUrl = "https://www.facebook.com/share/1GPDcS3okq/?mibextid=wwXIfr";
 export const facebookPage = "https://www.facebook.com/profile.php?id=61579898926181";
