@@ -377,8 +377,6 @@ a.shelf-item:hover .shelf-art .book-cover { transform: translateY(-4px); }
 .booster-page h3 { font-size: 1.2rem; }
 .booster-page [lang="en"] { font-family: var(--body); }
 .booster-page .eyebrow { letter-spacing: normal; }
-.booster-page .offer-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .75rem; margin-top: 1.2rem; }
-.offer-price strong { font-size: 2rem; color: var(--accent); }
 .offer-photo { width: 100%; border-radius: 4px; border: 1px solid var(--stroke); }
 .offer-notes { margin-block: 1rem 0; }
 .offer-notes div { padding-block: .7rem; border-bottom: 1px solid var(--stroke); }
@@ -428,6 +426,27 @@ h2 + .offer-split { margin-top: 1.5rem; }
   font-weight: 470;
 }
 
-.booster-page .home-hero h1 { line-height: 1.14; }
+.booster-page .home-hero h1 {
+  max-width: none;
+  margin-block: .65rem .85rem;
+  font-size: clamp(2.6rem, 4.6vw, 4rem);
+  line-height: 1.08;
+}
+
+.offer-title-bengali { font-size: .66em; }
+.booster-page .hero-copy > p:not(.eyebrow) { max-width: 47ch; }
+.offer-actions { margin-top: 1.15rem; }
+.offer-price { color: var(--accent); font-size: 1.75rem; margin-inline-end: .25rem; white-space: nowrap; }
+
+@media (max-width: 780px) {
+  .booster-page .home-hero { padding-block: 2.25rem; gap: 1.5rem; }
+  .booster-page .home-hero h1 { font-size: clamp(2.35rem, 7vw, 3.2rem); }
+}
+
+@media (max-width: 480px) {
+  .offer-price { flex-basis: 100%; }
+  .offer-actions .button { padding-inline: .8rem; }
+}
+
 .offer-figure { margin-top: 1.5rem; }
 .offer-figure figcaption { margin-top: .55rem; font-size: .875rem; }

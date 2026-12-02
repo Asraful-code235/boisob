@@ -64,10 +64,10 @@ export function BandBoosterSections() {
         <div className="shell home-hero">
           <div className="hero-copy">
             <p className="eyebrow">লঞ্চ অফার · সীমিত সময়ের জন্য</p>
-            <h1 id="offer-title"><span lang="en">IELTS Band<br className="desktop-break" /> Booster 7.5+</span> প্যাকেজ</h1>
+            <h1 id="offer-title"><span lang="en">IELTS Band<br className="desktop-break" /> Booster 7.5+</span> <span className="offer-title-bengali">প্যাকেজ</span></h1>
             <p>১৮টি ট্রেইনার-রেকমেন্ডেড বই, ২৬টি রেকর্ডেড ক্লাস ও চার মডিউলের অনুশীলন। অফিসিয়াল IELTS রেজিস্ট্রেশনে থাকছে ৳১,৫০০ ক্যাশব্যাক।</p>
-            <p className="offer-price"><strong>{taka(price)}</strong></p>
-            <div className="actions">
+            <div className="actions offer-actions">
+              <strong className="offer-price">{taka(price)}</strong>
               <a className="button" href="#order">এখনই অর্ডার করুন</a>
               <a className="button button--outline" href="#included">প্যাকেজে কী আছে</a>
             </div>
