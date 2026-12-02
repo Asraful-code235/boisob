@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BuyLink, ContactSection, Navigation, ShelfBook } from "../components";
-import { booksPath, collectionImage, pageMetadata, siteName, siteUrl } from "../site";
+import { booksPath, collectionImage, collectionShareImage, pageMetadata, siteName, siteUrl } from "../site";
 
 import { studyBooks } from "../study-books";
 
 const title = "Cambridge IELTS Academic Books & Study Guides";
 const description = "Explore Boisob’s IELTS Academic collection in Bangladesh, including Cambridge IELTS 11–20, Writing Task 1 and 2 guides, and speaking practice books. Order on Facebook.";
 
-export const metadata = pageMetadata({ title, description, path: booksPath, image: collectionImage });
+export const metadata = pageMetadata({ title, description, path: booksPath, image: collectionShareImage });
 
 const breadcrumbs = {
   "@context": "https://schema.org",

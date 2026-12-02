@@ -9,6 +9,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   applicationName: siteName,
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

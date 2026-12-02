@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const siteName = "Boisob";
-export const siteUrl = new URL(process.env.SITE_URL ?? "https://boisob.com");
+export const siteUrl = new URL(new URL(process.env.SITE_URL ?? "https://boisob.com").origin);
 export const booksPath = "/books/";
 export const orderUrl = "https://www.facebook.com/share/1GPDcS3okq/?mibextid=wwXIfr";
 export const facebookPage = "https://www.facebook.com/profile.php?id=61579898926181";
@@ -14,6 +14,13 @@ export const collectionImage = {
   alt: "Cambridge IELTS Academic books and IELTS study guides displayed in three rows",
 };
 
+export const collectionShareImage = {
+  src: "/images/ielts-social.jpg",
+  width: 1200,
+  height: 630,
+  alt: collectionImage.alt,
+};
+
 type PageDetails = {
   title: string;
   description: string;
@@ -24,7 +31,7 @@ type PageDetails = {
 const bannerShareImage = {
   src: "/images/boisob-social.jpg",
   width: 1200,
-  height: 527,
+  height: 630,
   alt: "Boisob online bookstore banner with its logo and shelves of books",
 };
 
@@ -47,7 +54,7 @@ export function pageMetadata({
       description,
       url: path,
       locale: "en_BD",
-      images: [{ url: image.src, width: image.width, height: image.height, alt: image.alt }],
+      images: [{ url: image.src, width: image.width, height: image.height, type: "image/jpeg", alt: image.alt }],
     },
     twitter: {
       card: "summary_large_image",
