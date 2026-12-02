@@ -8,9 +8,9 @@ export const facebookPage = "https://www.facebook.com/profile.php?id=61579898926
 export const phone = { label: "+880 1713 260216", href: "tel:+8801713260216" };
 
 export const collectionImage = {
-  src: "/images/ielts-book-collection.webp",
-  width: 680,
-  height: 453,
+  src: "/images/boisob-ielts-collection.jpg",
+  width: 1535,
+  height: 1024,
   alt: "Cambridge IELTS Academic books and IELTS study guides displayed in three rows",
 };
 

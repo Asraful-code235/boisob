@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BuyLink, Navigation, ShelfBook } from "./components";
+import { BookCover, BuyLink, ContactSection, Navigation, ShelfBook } from "./components";
 import {
   booksPath, facebookPage, orderUrl, pageMetadata, phone, siteName, siteUrl,
 } from "./site";
 
-import { studyBooks } from "./study-books";
+import { cambridgeCovers, studyBooks } from "./study-books";
 
 const description = "Boisob is an online bookshop in Bangladesh. Explore Cambridge IELTS Academic practice books and study guides, and order through Facebook.";
 
@@ -59,9 +59,9 @@ export default function HomePage() {
             </div>
             <Link className="featured" href={`${booksPath}#practice-tests`}>
               <div className="book-stack" aria-hidden="true">
-                <Image className="stack-left" src="/images/cambridge-18.webp" width={166} height={228} alt="" />
-                <Image className="stack-right" src="/images/cambridge-20.webp" width={166} height={228} alt="" />
-                <Image className="stack-front" src="/images/cambridge-19.webp" width={166} height={228} alt="" preload />
+                <BookCover className="stack-left" crop={cambridgeCovers[18]} alt="" />
+                <BookCover className="stack-right" crop={cambridgeCovers[20]} alt="" />
+                <BookCover className="stack-front" crop={cambridgeCovers[19]} alt="" preload />
               </div>
               <div className="featured-copy">
                 <span className="eyebrow">Featured collection</span>
@@ -103,6 +103,7 @@ export default function HomePage() {
             </a>
           </div>
         </section>
+        <ContactSection />
       </main>
     </>
   );

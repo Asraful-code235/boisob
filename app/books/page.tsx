@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BuyLink, Navigation, ShelfBook } from "../components";
+import { BuyLink, ContactSection, Navigation, ShelfBook } from "../components";
 import { booksPath, collectionImage, pageMetadata, siteName, siteUrl } from "../site";
 
 import { studyBooks } from "../study-books";
@@ -85,6 +85,7 @@ export default function BooksPage() {
             </div>
           </div>
         </section>
+        <ContactSection />
       </main>
     </>
   );

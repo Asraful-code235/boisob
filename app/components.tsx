@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { booksPath, orderUrl } from "./site";
-import type { studyBooks } from "./study-books";
+import { booksPath, collectionImage, facebookPage, orderUrl, phone } from "./site";
+import type { BookCrop, studyBooks } from "./study-books";
 
 export function Wordmark() {
   return (
@@ -19,6 +19,7 @@ export function Navigation({ current }: { current: "home" | "books" }) {
       <nav aria-label="Main navigation">
         <Link href="/" aria-current={current === "home" ? "page" : undefined}>Home</Link>
         <Link href={booksPath} aria-current={current === "books" ? "page" : undefined}>IELTS Books</Link>
+        <a href="#contact">Contact</a>
       </nav>
       <BuyLink className="button button--header" />
     </header>
@@ -33,7 +34,7 @@ export function ShelfBook({ book }: { book: (typeof studyBooks)[number] }) {
   return (
     <>
       <div className="shelf-art">
-        <Image src={book.cover} width={166} height={228} alt={book.coverAlt} />
+        <BookCover crop={book.cover} alt={book.coverAlt} />
       </div>
       <div className="shelf-copy">
         <p className="category">{book.category}</p>
@@ -41,5 +42,59 @@ export function ShelfBook({ book }: { book: (typeof studyBooks)[number] }) {
         <p>{book.description}</p>
       </div>
     </>
+  );
+}
+
+export function BookCover({
+  crop,
+  alt,
+  className,
+  preload,
+}: {
+  crop: BookCrop;
+  alt: string;
+  className?: string;
+  preload?: boolean;
+}) {
+  const { width, height } = crop;
+
+  return (
+    <span className={className ? `book-cover ${className}` : "book-cover"}>
+      <span className="book-cover-crop" style={{ aspectRatio: `${width} / ${height}` }}>
+        <Image
+          {...collectionImage}
+          alt={alt}
+          preload={preload}
+          style={{
+            width: `${collectionImage.width / width * 100}%`,
+            left: `${-crop.x / width * 100}%`,
+            top: `${-crop.y / height * 100}%`,
+          }}
+        />
+      </span>
+    </span>
+  );
+}
+
+export function ContactSection() {
+  return (
+    <section id="contact" className="contact-section" aria-labelledby="contact-title">
+      <div className="shell section-space order-grid">
+        <div>
+          <h2 id="contact-title">Contact Boisob</h2>
+          <p>Boisob.com is an online bookshop delivering across Bangladesh. Get in touch for book availability or delivery questions.</p>
+        </div>
+        <dl className="contact-details">
+          <div>
+            <dt>Phone</dt>
+            <dd><a href={phone.href}>{phone.label}</a></dd>
+          </div>
+          <div>
+            <dt>Facebook</dt>
+            <dd><a href={facebookPage}>Boisob.com on Facebook</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
   );
 }
