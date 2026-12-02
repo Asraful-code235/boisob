@@ -366,6 +366,7 @@ a.shelf-item:hover .shelf-art .book-cover { transform: translateY(-4px); }
   border-radius: 4px;
 }
 
+.employee-profile + .employee-profile { margin-top: 1rem; }
 .employee-profile img { width: 10rem; border-radius: 3px; }
 .employee-profile h2 { font-size: clamp(2rem, 5vw, 2.6rem); }
 .employee-profile p { margin-top: .5rem; }
