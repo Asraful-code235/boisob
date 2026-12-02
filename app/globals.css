@@ -354,3 +354,18 @@ a.shelf-item:hover .shelf-art .book-cover { transform: translateY(-4px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+.employee-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  max-width: 48rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+}
+
+.employee-profile img { width: 10rem; border-radius: 3px; }
+.employee-profile h2 { font-size: clamp(2rem, 5vw, 2.6rem); }
+.employee-profile p { margin-top: .5rem; }
