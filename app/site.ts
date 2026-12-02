@@ -6,6 +6,7 @@ export const siteUrl = new URL(
   new URL(process.env.SITE_URL ?? netlifySiteUrl ?? "https://boisob.com").origin,
 );
 export const booksPath = "/books/";
+export const bandBoosterPath = "/ielts-band-booster/";
 export const contactPath = "/contact/";
 export const navigation = [
   { label: "Home", href: "/" },
@@ -50,6 +51,7 @@ type PageDetails = {
   description: string;
   path: string;
   image?: typeof collectionImage;
+  locale?: string;
 };
 
 const brandShareImage = {
@@ -64,6 +66,7 @@ export function pageMetadata({
   description,
   path,
   image = brandShareImage,
+  locale = "en_BD",
 }: PageDetails): Metadata {
   const pageTitle = `${title} | ${siteName}`;
 
@@ -77,7 +80,7 @@ export function pageMetadata({
       title: pageTitle,
       description,
       url: path,
-      locale: "en_BD",
+      locale,
       images: [{ url: image.src, width: image.width, height: image.height, type: "image/jpeg", alt: image.alt }],
     },
     twitter: {

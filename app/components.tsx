@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { brandLogo, collectionImage, email, facebookPage, navigation, orderUrl, phone } from "./site";
+import { bandBoosterPath, booksPath, brandLogo, collectionImage, email, facebookPage, navigation, orderUrl, phone } from "./site";
 import type { BookCrop, studyBooks } from "./study-books";
 
 export function Wordmark() {
@@ -11,7 +11,7 @@ export function Wordmark() {
   );
 }
 
-export function Navigation({ current }: { current: (typeof navigation)[number]["href"] | "/books/" }) {
+export function Navigation({ current }: { current: (typeof navigation)[number]["href"] | typeof booksPath | typeof bandBoosterPath }) {
   return (
     <header className="site-header shell">
       <Wordmark />
@@ -20,7 +20,7 @@ export function Navigation({ current }: { current: (typeof navigation)[number]["
           <Link href={href} key={href} aria-current={current === href ? "page" : undefined}>{label}</Link>
         ))}
       </nav>
-      <BuyLink className="button button--header" />
+      <Link className="button button--header" href={current === bandBoosterPath ? "#order" : bandBoosterPath}>Buy now</Link>
     </header>
   );
 }

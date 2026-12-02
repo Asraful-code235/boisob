@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BuyLink, ContactSection, Navigation, ShelfBook } from "../components";
-import { booksPath, collectionImage, collectionShareImage, pageMetadata, siteName, siteUrl } from "../site";
+import { bandBoosterPath, booksPath, collectionImage, collectionShareImage, pageMetadata, siteName, siteUrl } from "../site";
 
 import { studyBooks } from "../study-books";
 
@@ -22,7 +22,7 @@ const breadcrumbs = {
 const questions = [
   {
     question: "How much is the IELTS book bundle?",
-    answer: "Boisob’s August Facebook post advertised a 17-book bundle for ৳1,200 with a recorded IELTS course. Message us on Facebook for the current price and what’s included.",
+    answer: "The IELTS Band Booster offer lists 18 books and 26 recorded classes for ৳1,199. Check the package page for details and confirm the current price at checkout.",
   },
   {
     question: "Can I order from outside Dhaka?",
@@ -45,7 +45,7 @@ export default function BooksPage() {
               <h1 id="books-title">The IELTS<br className="desktop-break" /> collection</h1>
               <p>Find Cambridge IELTS Academic practice tests and guides for the skills you want to improve.</p>
               <div className="actions">
-                <BuyLink />
+                <Link className="button" href={bandBoosterPath}>Shop IELTS Band Booster</Link>
                 <a className="button button--outline" href="#study-materials">Browse the shelf</a>
               </div>
             </div>

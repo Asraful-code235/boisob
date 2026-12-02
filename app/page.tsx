@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BookCover, BuyLink, ContactSection, Navigation, ShelfBook } from "./components";
 import {
-  booksPath, brandLogo, email, facebookPage, offices, orderUrl, pageMetadata, phone, siteName, siteUrl,
+  bandBoosterPath, booksPath, brandLogo, email, facebookPage, offices, orderUrl, pageMetadata, phone, siteName, siteUrl,
 } from "./site";
 
 import { cambridgeCovers, studyBooks } from "./study-books";
@@ -61,7 +61,7 @@ export default function HomePage() {
               <p>Cambridge practice tests, writing guides, and speaking resources. From Boisob, with delivery across Bangladesh.</p>
               <div className="actions">
                 <Link className="button" href={booksPath}>Explore IELTS books</Link>
-                <BuyLink className="button button--outline" />
+                <Link className="button button--outline" href={bandBoosterPath}>IELTS Band Booster</Link>
               </div>
             </div>
             <Link className="featured" href={`${booksPath}#practice-tests`}>
@@ -97,8 +97,11 @@ export default function HomePage() {
           <div className="shell section-space order-grid">
             <div>
               <h2 id="order-title">Order from Boisob</h2>
-              <p>Send us a Facebook message with the books you’re looking for and your delivery area. We’ll confirm availability, pricing, and delivery.</p>
-              <BuyLink />
+              <p>Order the IELTS Band Booster package online. For other books, message us on Facebook to confirm availability, pricing, and delivery.</p>
+              <div className="actions">
+                <Link className="button" href={bandBoosterPath}>See the Band Booster package</Link>
+                <BuyLink className="button button--outline" label="Order on Facebook" />
+              </div>
             </div>
             <a className="brand-banner" href={orderUrl} aria-label="Shop with Boisob on Facebook">
               <Image

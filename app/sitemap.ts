@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { booksPath, navigation, siteUrl } from "./site";
+import { bandBoosterPath, booksPath, navigation, siteUrl } from "./site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...navigation.map(({ href }) => href), booksPath].map((path) => ({ url: new URL(path, siteUrl).href }));
+  return [...navigation.map(({ href }) => href), booksPath, bandBoosterPath].map((path) => ({ url: new URL(path, siteUrl).href }));
 }
