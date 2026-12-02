@@ -355,21 +355,74 @@ a.shelf-item:hover .shelf-art .book-cover { transform: translateY(-4px); }
   *, *::before, *::after { transition: none !important; }
 }
 
-.employee-profile {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem 2rem;
-  max-width: 48rem;
-  padding: clamp(1rem, 4vw, 2rem);
-  border: 1px solid var(--stroke);
-  border-radius: 4px;
+.team-intro { padding-block: clamp(2.5rem, 5vw, 4.25rem); }
+.team-intro h1 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.75rem, 5.4vw, 4.5rem);
+  line-height: 1;
 }
 
-.employee-profile + .employee-profile { margin-top: 1rem; }
-.employee-profile img { width: 10rem; border-radius: 3px; }
-.employee-profile h2 { font-size: clamp(2rem, 5vw, 2.6rem); }
-.employee-profile p { margin-top: .5rem; }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  padding-block: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.employee-profile {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  border-radius: 5px;
+  background: var(--fill-light);
+}
+
+.employee-profile img {
+  width: 100%;
+  aspect-ratio: 1.15;
+  object-fit: cover;
+  object-position: center top;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.employee-profile:has(#shourov-shikder) img { object-position: center 24%; }
+
+@media (min-width: 741px) {
+  .employee-profile:has(#mariom-begum) img { object-fit: contain; background: #fff; }
+}
+.employee-details { padding: clamp(.9rem, 2.5vw, 1.5rem); }
+.employee-details h2 { font-size: clamp(1.65rem, 2.7vw, 2.3rem); }
+.employee-details p { margin-top: .4rem; line-height: 1.5; }
+
+.team-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.team-contact h2 { font-size: clamp(1.8rem, 3.3vw, 2.45rem); }
+.team-contact p { margin-top: .45rem; }
+
+@media (max-width: 740px) {
+  .team-grid { max-width: 34rem; grid-template-columns: 1fr; }
+  .employee-profile {
+    display: grid;
+    grid-template-columns: clamp(6rem, 28vw, 9rem) minmax(0, 1fr);
+    align-items: center;
+  }
+  .employee-profile img {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 8rem;
+    border-right: 1px solid var(--stroke);
+    border-bottom: 0;
+  }
+  .employee-details p { font-size: .925rem; }
+}
 
 .booster-page { font-family: "Noto Sans Bengali", var(--body); }
 .booster-page :is(h1, h2, h3) { font-family: "Noto Sans Bengali", var(--display); font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }

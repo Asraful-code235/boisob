@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CompanyPage } from "../components";
+import { Navigation } from "../components";
 import { contactPath, email, pageMetadata } from "../site";
 
 const path = "/employee/";
@@ -31,27 +31,35 @@ const employees = [
 
 export default function EmployeePage() {
   return (
-    <CompanyPage path={path} title="Employee" description="Meet the Boisob team.">
-      <section className="shell section-space" aria-label="Boisob employees">
-        {employees.map(({ id, name, designation, portrait }) => (
-          <article className="employee-profile" key={id} aria-labelledby={id}>
-            <Image src={`/images/${id}.webp`} {...portrait} alt={`Portrait of ${name}`} />
-            <div>
-              <h2 id={id}>{name}</h2>
-              <p>{designation}</p>
-            </div>
-          </article>
-        ))}
-      </section>
-      <section className="order-section" aria-labelledby="team-title">
-        <div className="shell section-space company-content">
-          <h2 id="team-title">Reach the Boisob team</h2>
-          <p>Email <a href={`mailto:${email}`}>{email}</a> if you need to reach a specific team member.</p>
-          <div className="actions">
-            <Link className="button button--outline" href={contactPath}>See office details</Link>
+    <>
+      <div className="paper-header"><Navigation current={path} /></div>
+      <main id="main">
+        <div className="team-intro paper-hero">
+          <div className="shell">
+            <h1 id="team-heading">Meet the Boisob team</h1>
           </div>
         </div>
-      </section>
-    </CompanyPage>
+        <section className="shell team-grid" aria-labelledby="team-heading">
+          {employees.map(({ id, name, designation, portrait }) => (
+            <article className="employee-profile" key={id} aria-labelledby={id}>
+              <Image src={`/images/${id}.webp`} {...portrait} alt={`Portrait of ${name}`} />
+              <div className="employee-details">
+                <h2 id={id}>{name}</h2>
+                <p>{designation}</p>
+              </div>
+            </article>
+          ))}
+        </section>
+        <section className="order-section" aria-labelledby="team-contact-title">
+          <div className="shell team-contact company-content">
+            <div>
+              <h2 id="team-contact-title">Reach the Boisob team</h2>
+              <p>Email <a href={`mailto:${email}`}>{email}</a> to reach a team member.</p>
+            </div>
+            <Link className="button button--outline" href={contactPath}>See office details</Link>
+          </div>
+        </section>
+      </main>
+    </>
   );
 }
